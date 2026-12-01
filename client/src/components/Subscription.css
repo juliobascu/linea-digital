@@ -1,0 +1,410 @@
+.subscription-container {
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  transition: background-color 0.3s ease;
+}
+
+.subscription-card {
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 4px 15px var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.subscription-card h1 {
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin-bottom: 30px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.status-badge.active {
+  background: rgba(6, 167, 125, 0.2);
+  color: var(--success);
+  border: 2px solid var(--success);
+}
+
+.status-badge.inactive {
+  background: rgba(230, 57, 70, 0.2);
+  color: var(--error);
+  border: 2px solid var(--error);
+}
+
+.subscription-info {
+  background: var(--bg-tertiary);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.subscription-info p {
+  margin: 10px 0;
+  color: var(--text-secondary);
+}
+
+.plans-section {
+  margin-bottom: 30px;
+}
+
+.plans-section h2 {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.plan-card {
+  position: relative;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-color);
+  border-radius: 15px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.plan-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.plan-card.selected {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  border-color: transparent;
+}
+
+.plan-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.plan-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.plan-duration {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.check-mark {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  color: var(--primary);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.payment-section {
+  background: var(--bg-tertiary);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.payment-section h2 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: var(--text-primary);
+}
+
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.payment-methods label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.btn-subscribe {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-subscribe:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px var(--shadow-hover);
+}
+
+.btn-subscribe:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mercadopago-wallet-section {
+  margin: 1rem 0;
+}
+
+.wallet-brick-container {
+  min-width: 300px;
+  max-width: 100%;
+}
+
+.payments-history {
+  margin-top: 30px;
+}
+
+.payments-history h2 {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.payments-history table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.payments-history th {
+  background: var(--bg-tertiary);
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.payments-history td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.payment-status {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.payment-status.completed {
+  background: rgba(6, 167, 125, 0.2);
+  color: var(--success);
+}
+
+.payment-status.pending {
+  background: rgba(247, 147, 30, 0.2);
+  color: var(--warning);
+}
+
+.payment-status.failed {
+  background: rgba(230, 57, 70, 0.2);
+  color: var(--error);
+}
+
+.payment-status.refunded {
+  background: rgba(74, 144, 226, 0.2);
+  color: var(--info);
+}
+
+.subscription-loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+.months-status {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.months-status h2 {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.months-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.month-card {
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.month-card.paid {
+  background: rgba(6, 167, 125, 0.2);
+  border-color: var(--success);
+}
+
+.month-card.active {
+  background: rgba(74, 144, 226, 0.2);
+  border-color: var(--info);
+}
+
+.month-card.unpaid {
+  background: rgba(230, 57, 70, 0.2);
+  border-color: var(--error);
+}
+
+.month-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+}
+
+.month-status {
+  margin-top: 8px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.paid-badge {
+  background: var(--success);
+  color: white;
+}
+
+.active-badge {
+  background: var(--info);
+  color: white;
+}
+
+.unpaid-badge {
+  background: var(--error);
+  color: white;
+}
+
+.months-legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 15px;
+  background: var(--bg-tertiary);
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 2px solid;
+}
+
+.legend-color.paid {
+  background: rgba(6, 167, 125, 0.2);
+  border-color: var(--success);
+}
+
+.legend-color.active {
+  background: rgba(74, 144, 226, 0.2);
+  border-color: var(--info);
+}
+
+.legend-color.unpaid {
+  background: rgba(230, 57, 70, 0.2);
+  border-color: var(--error);
+}
+
+@media (max-width: 768px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .months-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+
+  .months-legend {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,178 @@
+.ad-banner-container {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  z-index: 50;
+  background: var(--bg-tertiary);
+  display: block !important;
+  visibility: visible !important;
+  transition: background-color 0.3s ease;
+}
+
+.ad-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ad-banner {
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+  position: relative;
+}
+
+.ad-banner.clickable {
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.ad-banner.clickable:hover {
+  opacity: 0.95;
+}
+
+.ad-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  max-width: 100%;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Indicadores de puntos */
+.ad-indicators {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+  padding: 5px 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.ad-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.ad-indicator:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: scale(1.2);
+}
+
+.ad-indicator.active {
+  background: white;
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Para pantallas grandes (escritorio) - mantener proporción 3:2 */
+@media (min-width: 769px) {
+  .ad-image {
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    max-height: var(--desktop-max-height, 300px);
+  }
+
+  .ad-indicators {
+    bottom: 15px;
+  }
+
+  .ad-indicator {
+    width: 10px;
+    height: 10px;
+  }
+
+  .ad-indicator.active {
+    width: 30px;
+  }
+}
+
+/* Para tablets */
+@media (max-width: 768px) and (min-width: 481px) {
+  .ad-image {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    max-height: var(--tablet-max-height, 200px);
+  }
+
+  .ad-indicators {
+    bottom: 12px;
+  }
+}
+
+/* Para móviles - altura más pequeña y ajustada */
+@media (max-width: 480px) {
+  .ad-banner-container {
+    overflow: hidden;
+  }
+  
+  .ad-image {
+    width: 100%;
+    height: auto;
+    max-height: var(--mobile-max-height, 150px);
+    object-fit: cover;
+    aspect-ratio: 3 / 2;
+  }
+
+  .ad-indicators {
+    bottom: 8px;
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+  .ad-indicator {
+    width: 6px;
+    height: 6px;
+  }
+
+  .ad-indicator.active {
+    width: 20px;
+  }
+}
+
+/* Para móviles muy pequeños */
+@media (max-width: 360px) {
+  .ad-image {
+    max-height: 120px;
+  }
+
+  .ad-indicators {
+    bottom: 6px;
+    gap: 4px;
+  }
+
+  .ad-indicator {
+    width: 5px;
+    height: 5px;
+  }
+
+  .ad-indicator.active {
+    width: 16px;
+  }
+}

@@ -1,0 +1,389 @@
+.dashboard-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.production-line {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.production-line-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  filter: brightness(0.9) contrast(1.1);
+  position: relative;
+  z-index: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.production-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(135deg, rgba(0, 212, 255, 0.03) 0%, rgba(124, 58, 237, 0.03) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Tarjetas Glassmorphism estilo iOS - Más pequeñas para pantallas grandes */
+.glass-card {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 10;
+  width: 140px; /* Reducido de 180px */
+  min-height: 110px; /* Reducido de 140px */
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+/* Efecto glassmorphism base */
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  z-index: 1;
+}
+
+.glass-card.safe::before,
+.glass-card.operating::before {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(16, 185, 129, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-card.warning::before,
+.glass-card.stopped::before {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(239, 68, 68, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-card.unknown::before {
+  background: rgba(160, 174, 192, 0.1);
+  border-color: rgba(160, 174, 192, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(160, 174, 192, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  z-index: 2;
+  animation: shine 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  50%, 100% {
+    left: 100%;
+  }
+}
+
+.glass-content {
+  position: relative;
+  z-index: 3;
+  padding: 0.9rem; /* Reducido de 1.25rem */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Reducido de 0.75rem */
+  height: 100%;
+}
+
+.glass-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* Reducido de 0.75rem */
+}
+
+.glass-icon {
+  font-size: 1.2rem; /* Reducido de 1.5rem */
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.glass-title {
+  font-size: 0.65rem; /* Reducido de 0.75rem */
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.glass-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem; /* Reducido de 0.25rem */
+  margin-top: 0.2rem; /* Reducido de 0.25rem */
+}
+
+.metric-label {
+  font-size: 0.6rem; /* Reducido de 0.7rem */
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  font-size: 1.4rem; /* Reducido de 1.75rem */
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem; /* Reducido de 0.25rem */
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.metric-unit {
+  font-size: 0.75rem; /* Reducido de 0.9rem */
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.glass-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem; /* Reducido de 0.5rem */
+  margin-top: auto;
+  padding-top: 0.4rem; /* Reducido de 0.5rem */
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-indicator {
+  width: 6px; /* Reducido de 8px */
+  height: 6px; /* Reducido de 8px */
+  border-radius: 50%;
+  animation: pulse-status 2s ease-in-out infinite;
+}
+
+.status-indicator.safe,
+.status-indicator.operating {
+  background: #10b981;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+}
+
+.status-indicator.warning,
+.status-indicator.stopped {
+  background: #ef4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+  animation: none;
+}
+
+.status-indicator.unknown {
+  background: #a0aec0;
+  box-shadow: 0 0 12px rgba(160, 174, 192, 0.6);
+}
+
+@keyframes pulse-status {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.status-text {
+  font-size: 0.6rem; /* Reducido de 0.7rem */
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.glass-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glass-card:hover .glass-border {
+  opacity: 1;
+}
+
+.glass-card:hover::before {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.glass-card.safe:hover::before,
+.glass-card.operating:hover::before {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(16, 185, 129, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+.glass-card.warning:hover::before,
+.glass-card.stopped:hover::before {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(239, 68, 68, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 30px rgba(239, 68, 68, 0.3);
+}
+
+/* Botón de configuración */
+.config-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.glass-card:hover .config-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.config-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1) rotate(90deg);
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 0;
+  }
+
+  .production-line {
+    height: 100%;
+  }
+
+  .glass-card {
+    width: 120px;
+    min-height: 100px;
+  }
+
+  .glass-content {
+    padding: 0.75rem;
+    gap: 0.4rem;
+  }
+
+  .glass-icon {
+    font-size: 1rem;
+  }
+
+  .glass-title {
+    font-size: 0.6rem;
+  }
+
+  .metric-value {
+    font-size: 1.2rem;
+  }
+
+  .metric-unit {
+    font-size: 0.7rem;
+  }
+
+  .metric-label {
+    font-size: 0.55rem;
+  }
+
+  .status-text {
+    font-size: 0.55rem;
+  }
+
+  .config-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 0.8rem;
+    opacity: 1;
+    transform: scale(1);
+  }
+}

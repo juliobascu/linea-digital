@@ -1,0 +1,145 @@
+.alert-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.alert-modal {
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 10px 40px var(--shadow);
+  position: relative;
+  animation: slideUp 0.3s ease;
+  border-top: 4px solid;
+  transition: all 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.alert-icon {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.alert-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.alert-content {
+  margin-bottom: 20px;
+}
+
+.alert-message {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+  text-align: center;
+}
+
+.alert-button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.alert-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px var(--shadow-hover);
+}
+
+/* Variantes de tipo */
+.alert-success {
+  border-color: var(--success);
+}
+
+.alert-success .alert-title {
+  color: var(--success);
+}
+
+.alert-error {
+  border-color: var(--error);
+}
+
+.alert-error .alert-title {
+  color: var(--error);
+}
+
+.alert-warning {
+  border-color: var(--warning);
+  background: var(--bg-tertiary);
+}
+
+.alert-warning .alert-title {
+  color: var(--warning);
+}
+
+.alert-info {
+  border-color: var(--info);
+}
+
+.alert-info .alert-title {
+  color: var(--info);
+}
+
+@media (max-width: 768px) {
+  .alert-modal {
+    max-width: 90%;
+    padding: 20px;
+  }
+
+  .alert-icon {
+    font-size: 2.5rem;
+  }
+
+  .alert-title {
+    font-size: 1.2rem;
+  }
+
+  .alert-message {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+client/node_modules/
+
+# Build outputs
+dist/
+client/dist/
+build/
+client/build/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Misc
+.cache/
+.temp/
+
+# --- añadido al publicar ---
+node_modules/
+dist/
+build/
+.next/
+out/
+.vercel/
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite3
+*.db
+.dart_tool/
+.flutter-plugins*
+.godot/
+.claude/
+.cursor/
+*.log
+Thumbs.db
+.DS_Store
+*.zip
+*.rar
